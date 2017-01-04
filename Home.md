@@ -1,0 +1,1 @@
+See [README file](https://github.com/ihsoft/KSPDev/blob/master/README.md).
