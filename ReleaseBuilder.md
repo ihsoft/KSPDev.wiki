@@ -55,7 +55,7 @@ cd \ksp-mods\MyMod\Tools
 KspReleaseBuilder.py -J
 ```
 
-### Building form a specific JSON file
+### Building from a specific JSON file
 
 When project has multiple configs in the same directory the required file may defined via argument:
 ```
