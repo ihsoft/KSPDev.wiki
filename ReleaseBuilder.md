@@ -114,7 +114,8 @@ KspReleaseBuilder.py --version
 
 ## Schema settings
 
-Version 1.0 - __TBD__
+Refer to the version of your JSON:
+* [Version 1.0](https://github.com/ihsoft/KSPDev/wiki/ReleaseBuilder:-Schema-1.0)
 
 ## Using older versions
 
