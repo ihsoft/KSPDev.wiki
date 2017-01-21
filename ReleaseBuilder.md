@@ -1,0 +1,127 @@
+# Background
+
+When supporting mods for Kerbal Space Program making a release archive is the most boring task. New
+binaries need to be build, all files need to be compiled into a specific file structure, and,
+eventually, it needs to be archived. Not to mention version control problem: you need to adjust
+several files and rename the archive.
+
+This script solves the problem! Thru a `.json` file you define the release files, and then just run
+the script. It will automatically build new binaries, update version file (e.g. `.version`), and
+pack the files into properly named archive.
+
+# Running script
+
+## Prerequisites
+
+* Ensure your system can execute Python 2.7+ scripts.
+  - Get Python downloads from here: https://www.python.org/download/releases/2.7/.
+* Copy release script file `KspReleaseBuilder.py` into your tool's location. It's usualy a location
+  within the mod's repository (e.g. `/Tools`).
+* Prepare shell script that will invoke compiler and build the binary:
+  - You may use `template_make_binary.cmd` as a template.
+* Setup project settings via JSON file:
+  - You may use `release_setup.json` as a template for your project settings. Note that it won't
+    load as-is. You need to remove comements from it first.
+  - Required fields to be adjusted are `PACKAGE_NAME` and `SHELL_COMPILE_BINARY_SCRIPT`. All other
+    fields may be left unchanged, and a __standard__ mod will be built successfully.
+* Setup project from the Pyhton code:
+  - Implement method `SetupBuildVariables` in module `KspReleaseBuilder.py`. This method must adjust
+    fileds on the provided builder instance.
+  - Required fields to be adjusted are `PACKAGE_NAME` and `SHELL_COMPILE_BINARY_SCRIPT`. All other
+    fields may be left unchanged, and a __standard__ mod will be built successfully.
+
+## Examples of running script
+
+### Building from standard settings file
+
+Usually mod has just one release configuration. In this case settings may be setup thru a JSON file
+with hardcoded name `release_setup.json`. Then, a short syntax can be used to invoke the building script.
+
+When script and JSON file live in different directories:
+```
+d:
+cd \ksp-mods\MyMod\Source
+c:\myscripts\ksp\KspReleaseBuilder.py -J
+```
+
+When script and JSON file live in the same directory it's even more simple:
+```
+d:
+cd \ksp-mods\MyMod\Tools
+KspReleaseBuilder.py -J
+```
+
+### Building form a specific JSON file
+
+When project has multiple configs in the same directory the required file may defined via argument:
+```
+KspReleaseBuilder.py -j d:\ksp-mods\MyMod\Tools\my_settings.json
+```
+
+### Building via code
+
+When configuration logic is too complex to define it via JSON a Python code can be used. The
+configuration code should be declared in `KspReleaseBuilder.py` in method `SetupBuildVariables`:
+```
+def SetupBuildVariables(builder):
+  builder.PACKAGE_NAME = 'MyMod'
+  builder.SHELL_COMPILE_BINARY_SCRIPT = 'build_binary.cmd'
+  # Setup other fields...
+```
+
+Then just invoke the scipt:
+```
+KspReleaseBuilder.py -c
+```
+
+### Making ZIP package
+
+To instruct script creating ZIP package add argument `-p`
+```
+KspReleaseBuilder.py -J -p
+```
+
+By default script doesn't overwrite existing package. If you need to overwrite it either drop the
+old version manually or ask script doing it:
+```
+KspReleaseBuilder.py -J -p -o
+```
+
+# JSON settings
+
+JSON file allows setting and overriding values of almost all public fields of the builder. It the most
+convenient and highly recommended way to define builds.
+
+## Schema version
+
+From version to version meaning and availability of settings may change:
+* Old setting may change their behavior and effect.
+* New settings may be introduced.
+* Old settings may be removed.
+
+To mitigate incompatibility issues every JSON file must have special field `JSON_SCHEMA_VERSION`.
+Release script will use this information to determine if it can handle the settings. Version numbering
+agreement is the following:
+* `MAJOR` number changes when incompatible changes are made. E.g. script that handles schema version
+  `2.0` will not be able to work with schema `1.0` or `3.0`.
+* `MINOR` number changes when backward compatibility is retained. E.g. script that handles schema version
+  `1.2` will be able to also handle versions `1.0` and `1.1`, but not `1.3` or higher.
+
+To obtain supported schema version run:
+```
+KspReleaseBuilder.py --version
+```
+
+## Schema settings
+
+Version 1.0 - __TBD__
+
+## Using older versions
+
+It's usually better to always have latest version of the script, and update settings to the new schema
+version when needed. Though, ...__TBD__
+
+# Code settings
+
+See comments in source of `KspReleaseBuilder.py`. Do __not__ access or change private fields or methods of
+the builder.
