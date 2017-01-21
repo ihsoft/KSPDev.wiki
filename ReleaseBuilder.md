@@ -120,9 +120,20 @@ Refer to the version of your JSON:
 ## Using older versions
 
 It's usually better to always have latest version of the script, and update settings to the new schema
-version when needed. Though, ...__TBD__
+version when needed. Though, you may decide not to upgrade the settings and get old version of the script
+instead.
+
+Get the appropriate script version form [releases](https://github.com/ihsoft/KSPDev/tags). Use the
+following table to fetch the right version:
+
+| Schema version | Script version |
+|---------------:|---------------:|
+|            1.0 |            2.x |
+
 
 # Code settings
 
 See comments in source of `KspReleaseBuilder.py`. Do __not__ access or change private fields or methods of
 the builder.
+
+Also, note that upgrading to the new version of the script will not be as easy as if you used JSON settings.
