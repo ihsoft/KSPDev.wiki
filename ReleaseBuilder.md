@@ -23,12 +23,16 @@ pack the files into properly named archive.
   - You may use `release_setup.json` as a template for your project settings. Note that it won't
     load as-is. You need to remove comements from it first.
   - Required fields to be adjusted are `PACKAGE_NAME` and `SHELL_COMPILE_BINARY_SCRIPT`. All other
-    fields may be left unchanged, and a __standard__ mod will be built successfully.
+    fields may be left unchanged, and a
+    [standard mod](https://github.com/ihsoft/KSPDev/wiki/ReleaseBuilder/_edit#standard-folder-structure)
+    will be built successfully.
 * Setup project from the Pyhton code:
   - Implement method `SetupBuildVariables` in module `KspReleaseBuilder.py`. This method must adjust
     fileds on the provided builder instance.
   - Required fields to be adjusted are `PACKAGE_NAME` and `SHELL_COMPILE_BINARY_SCRIPT`. All other
-    fields may be left unchanged, and a __standard__ mod will be built successfully.
+    fields may be left unchanged, and a
+    [standard mod](https://github.com/ihsoft/KSPDev/wiki/ReleaseBuilder/_edit#standard-folder-structure)
+    will be built successfully.
 
 ## Examples of running script
 
@@ -137,3 +141,22 @@ See comments in source of `KspReleaseBuilder.py`. Do __not__ access or change pr
 the builder.
 
 Also, note that upgrading to the new version of the script will not be as easy as if you used JSON settings.
+
+# Standard folder structure
+
+Release script can work with almost any setup but if your mod source files are organized in a standard way then you may use template JSON file with little or no changes. Here is how usual source structure looks like:
+
+* `\` - project root.
+  * _Optional_. `README.md` or `README.txt` files that describe the mod.
+  * _Optional_. `LICENSE.md` or `LICENSE.txt` files that describe mod's license.
+  * _Optional_. `Binaries` - various third-party libraries needed for the mod (e.g. `MiniAVC`).
+  * _Optional_. `Deps` - mods that are required for your mod to run. It's usually minimum versions that let your mod
+    to load. You have to explicitly instruct users that they need installing fresh versions of these mods but
+    providing some will make setup less painful. Note that when using CKAN only your mods will be copied, and all the
+    deps will be resolved via `.netkan` config.
+  * _Optional_. `PluginData` - mod configs that don't need to be indexed by the game.
+  * _Optional_. `Parts` - part definitions.
+  * _Optional_. `Patches` - `ModuleManager` configs that update game database.
+  * _Required_. `Source` - C# sources.
+  * _Optional_. `Tools` - folder for various tools like the release script.
+
