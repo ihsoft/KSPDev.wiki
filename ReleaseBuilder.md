@@ -15,19 +15,25 @@ pack the files into properly named archive.
 
 * Ensure your system can execute Python 2.7+ scripts.
   - Get Python downloads from here: https://www.python.org/download/releases/2.7/.
-* Copy release script file [`KspReleaseBuilder.py`](KspReleaseBuilder.py) into your tool's location.
-  It's usually a location within the mod's repository (e.g. `/Tools`).
+* Copy release script file
+  [`KspReleaseBuilder.py`](../../tree/master/Sources/ReleaseBuilder/KspReleaseBuilder.py) into your
+  tool's location. It's usually a location within the mod's repository (e.g. `/Tools`).
 * Prepare shell script that will invoke compiler and build the binary:
-  - You may use [`template_make_binary.cmd`](template_make_binary.cmd) as a template.
+  - You may use
+    [`template_make_binary.cmd`](../../tree/master/Sources/ReleaseBuilder/template_make_binary.cmd)
+    as a template.
 * Setup project settings via JSON file:
-  - You may use [`release_setup.json`](release_setup.json) as a template for your project settings.
-    Note that it won't load as-is. You need to remove comments from it first.
+  - You may use
+    [`release_setup_template.json`](../../tree/master/Sources/ReleaseBuilder/release_setup_template.json)
+    as a template for your project settings. Note that it won't load as-is. You need to remove comments
+    from it first.
   - Required fields to be adjusted are `PACKAGE_NAME` and `SHELL_COMPILE_BINARY_SCRIPT`. All other
     fields may be left unchanged, and a [standard mod](#standard-folder-structure) will be built
    successfully.
 * Setup project from the Python code:
-  - Implement method `SetupBuildVariables` in module [`KspReleaseBuilder.py`](KspReleaseBuilder.py).
-    This method must adjust fields on the provided builder instance.
+  - Implement method `SetupBuildVariables` in module
+    [`KspReleaseBuilder.py`](../../tree/master/Sources/ReleaseBuilder/KspReleaseBuilder.py). This method
+    must adjust fields on the provided builder instance.
   - Required fields to be adjusted are `PACKAGE_NAME` and `SHELL_COMPILE_BINARY_SCRIPT`. All other
     fields may be left unchanged, and a [standard mod](#standard-folder-structure) will be built
     successfully.
