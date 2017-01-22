@@ -107,11 +107,11 @@ From version to version meaning and availability of settings may change:
 * New settings may be introduced.
 * Old settings may be removed.
 
-To mitigate incompatibility issues every JSON file must have special field `JSON_SCHEMA_VERSION`.
+To mitigate incompatibility issues every JSON file must have a special field `JSON_SCHEMA_VERSION`.
 Release script will use this information to determine if it can handle the settings. Version numbering
 agreement is the following:
 * `MAJOR` number changes when incompatible changes are made. E.g. script that handles schema version
-  `2.0` will not be able to work with schema `1.0` or `3.0`.
+  `2.0` will not be able to work with schema `1.x` or `3.x`.
 * `MINOR` number changes when backward compatibility is retained. E.g. script that handles schema version
   `1.2` will be able to also handle versions `1.0` and `1.1`, but not `1.3` or higher.
 
@@ -141,26 +141,28 @@ following table to fetch the right version:
 
 # Code settings
 
-See comments in source of `KspReleaseBuilder.py`. Do __not__ access or change private fields or methods of
-the builder.
+See comments in the source of `KspReleaseBuilder.py`. Do __not__ access or change private fields or methods
+of the builder.
 
 Also, note that upgrading to the new version of the script will not be as easy as if you used JSON settings.
 
 # Standard folder structure
 
-Release script can work with almost any setup but if your mod source files are organized in a standard way then you may use template JSON file with little or no changes. Here is how usual source structure looks like:
+Release script can work with almost any setup but if your mod source files are organized in a standard way
+then you may use template JSON file with little or no changes. Here is how usual source structure looks like:
 
 * `\` - project root.
   * _Optional_. `README.md` or `README.txt` files that describe the mod.
   * _Optional_. `LICENSE.md` or `LICENSE.txt` files that describe mod's license.
   * _Optional_. `Binaries` - various third-party libraries needed for the mod (e.g. `MiniAVC`).
-  * _Optional_. `Deps` - mods that are required for your mod to run. It's usually minimum versions that let your mod
-    to load. You have to explicitly instruct users that they need installing fresh versions of these mods but
-    providing some will make setup less painful. Note that when using CKAN only your mods will be copied, and all the
-    deps will be resolved via `.netkan` config.
+  * _Optional_. `Deps` - mods that are required for your mod to run. It's usually minimum versions that let
+    your mod to load. You have to explicitly instruct users that they need installing fresh versions of these
+    mods but providing some will make setup less painful. Note that when using CKAN these dependent mods will
+    be ignored, and CKAN will install dependencies based on `.netkan` configuration.
   * _Optional_. `PluginData` - mod configs that don't need to be indexed by the game.
   * _Optional_. `Parts` - part definitions.
-  * _Optional_. `Patches` - `ModuleManager` configs that update game database.
+  * _Optional_. `Patches` - [`ModuleManager`](https://github.com/sarbian/ModuleManager) configs that update
+    game database.
   * _Required_. `Source` - C# sources.
   * _Optional_. `Tools` - folder for various tools like the release script.
 
