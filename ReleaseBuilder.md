@@ -97,7 +97,7 @@ KspReleaseBuilder.py -J -p -o
 
 # JSON settings
 
-JSON file allows setting and overriding values of almost all public fields of the builder. It the most
+JSON file allows setting and overriding values of almost all public fields of the builder. It's the most
 convenient and highly recommended way to define builds.
 
 ## Schema version
