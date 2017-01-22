@@ -103,7 +103,7 @@ convenient and highly recommended way to define builds.
 ## Schema version
 
 From version to version meaning and availability of settings may change:
-* Old setting may change their behavior and effect.
+* Old setting may change its behavior and effect.
 * New settings may be introduced.
 * Old settings may be removed.
 
