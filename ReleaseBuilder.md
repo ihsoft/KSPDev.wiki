@@ -61,7 +61,7 @@ KspReleaseBuilder.py -J
 
 ### Building from a specific JSON file
 
-When project has multiple configs in the same directory the required file may defined via argument:
+When project has multiple configs in the same directory the required file may be defined via argument:
 ```
 KspReleaseBuilder.py -j d:\ksp-mods\MyMod\Tools\my_settings.json
 ```
