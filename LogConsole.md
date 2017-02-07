@@ -16,9 +16,6 @@ Standard in-game debugging console (`Alt+F12`) is not very convenient when many 
   _Condensed_ and _Smart_ modes multiple repeated records are collapsed into just one line!
 * Console settings can be adjusted via `settings.cfg` file.
 
-Read discussions, ask questions and suggest features on
-[forum](http://forum.kerbalspaceprogram.com/index.php?/topic/150786-12-kspdev-logconsole-utils).
-
 # Global mod settings
 
 At this moment none of the global settings below can be adjusted via UI (see
