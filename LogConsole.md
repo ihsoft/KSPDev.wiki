@@ -82,4 +82,30 @@ LogInterceptor
   expected. Prefix doesn't need to end with `.` (period) but it's good idea to have it since this will help
   denoting namespace.
 
-TBD
+## LogFilter
+
+This filter only affects what console presents in UI. It does _not_ affect log aggregators if any. Filter
+values can be added via console UI but in order to remove added filter settings file needs to be edited
+directly (see issue [#7](https://github.com/ihsoft/KSPDev/issues/7)).
+
+```
+LogFilter
+{
+	ExactMatchFilter
+	{
+		source = <some string>
+	}
+	PrefixMatchFilter
+	{
+		sourcePrefix = <some string>
+	}
+}
+```
+
+* `ExactMatchFilter`. Specifies list of source names to ignore. The full case-sensitive match is expected.
+* `PrefixMatchFilter`. Specifies list of source name prefixes to ignore. The full case-sensitive match is
+  expected.
+
+_Note_ that when silencing sources thru the UI values in the lists may have non-ASCII symbols. That's okay
+since many internally generated classes and methods in C# have non-ASCII format. Be careful when editing
+settings file with these values since many editors just ignore such symbols.
