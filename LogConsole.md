@@ -163,4 +163,54 @@ PlainLogAggregator
 
 ## PersistentLog
 
-TBD
+Defines how, where and what log files to write. In spite of standard `KSP.log` file which is overwritten on
+every game start `LogConsole` doesn't overwrite its logs. It allows getting back in time to track the issue.
+
+```
+PersistentLog
+{
+	maxLogRecords = 300
+	rawBufferSize = 1000
+	enableLogger = True
+	logFilePrefix = KSPDev-LOG
+	logFilesPath = GameData/KSPDev/logs
+	logTsFormat = yyMMddTHHmmss
+	writeInfoFile = True
+	writeWarningFile = True
+	writeErrorFile = True
+	cleanupPolicy
+	{
+		totalFiles = 30
+		totalSizeMb = 100
+		maxAgeHours = 168  // 7 days
+	}
+}
+```
+
+* `enableLogger`. A simple and quick way to disable disk writes of the logs.
+* `logFilePrefix`. Prefix of every log file. It affects how _cleanup policy_ will work (see below).
+* `logFilesPath`. Absolute or relative path to the folder where the logs need to be stored. If it's relative then
+  it will be counted from the game's root folder.
+* `logTsFormat`. Specifies how creation date should be represented in the log file name. It's a regular
+  [C# date/time formatting pattern](https://msdn.microsoft.com/en-us/library/8kb3ddd4(v=vs.110).aspx). If
+  pattern results into a name used in one of the previous sessions the file will be _overwritten_.
+* `writeInfoFile`. Tells if `<logFilePrefix>.<timestamp>.INFO.txt` log file needs to be written. This file
+  will have virtually any log record emitted during the game. It's usually hard to analyse and may impact
+  performance when writing on a slow disk. Though, sometimes it's the only way to track the problem down.
+* `writeWarningFile`. Tells if `<logFilePrefix>.<timestamp>.WARNING.txt` log file needs to be written. This
+  file will only have log records of the following levels: WARNING, ERROR, and EXCEPTION. Any INFO records
+  will be skipped. So this file is useful to debug potentially unsafe situations.
+* `writeErrorFile`. Tells if `<logFilePrefix>.<timestamp>.ERROR.txt` log file needs to be written. This
+  file will only have log records of the following levels: ERROR and EXCEPTION. Any other records
+  will be skipped. So this file is useful to debug indeed error situations.
+
+To not flood logs folder with outdated sessions `PersistentLog` allows setting up a cleanup policy. These
+settings are defined under `cleanupPolicy` key. When any limit is hit the oldest files will be deleted until
+the limit is satisfied.
+
+* `totalFiles`. Maximum allowed number of log files in the folder.
+* `totalSizeMb`. Maximum allowed total size in megabytes of all log files in the folder.
+* `maxAgeHours`. Maximum allowed age of the of files in hours measured from the current date/time.
+
+_Important note_. The cleanup procedure only affects files which names start with `logFilePrefix`. The limits
+will _not_ be counted against any other files in the folder.
