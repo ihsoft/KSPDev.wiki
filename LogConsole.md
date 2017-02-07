@@ -19,7 +19,7 @@ Standard in-game debugging console (`Alt+F12`) is not very convenient when many 
 # Global mod settings
 
 At this moment none of the global settings below can be adjusted via UI (see
-[issue #9](https://github.com/ihsoft/KSPDev/issues/9). In order to change them a direct editing
+[issue #9](https://github.com/ihsoft/KSPDev/issues/9)). In order to change them a direct editing
 of `settings.cfg` file should be made. In release this file is located in
 `GameData/KSPDev/LogConsole/Plugins/PluginData` folder.
 
