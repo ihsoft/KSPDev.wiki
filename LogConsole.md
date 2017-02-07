@@ -119,7 +119,7 @@ and somehow handles them. Usually, the purpose of this handling is reducing the 
 not obligatory.
 
 There are four standard aggregators implemented in `LogConsole` mod. All but the last one can be seen in UI
-and, hence, are affected by the silences set thru [`LogFilter`](#LogFilter):
+and, hence, are affected by the silences set thru [`LogFilter`](#logfilter):
 
 * `PlainLogAggregator`. Simple aggregator which spits every single record on UI organizing records by the
   date in the reverse order. It's almost the same as the stock logger except the sorting order. This mode is
