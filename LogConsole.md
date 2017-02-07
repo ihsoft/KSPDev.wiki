@@ -19,7 +19,12 @@ Standard in-game debugging console (`Alt+F12`) is not very convenient when many 
 Read discussions, ask questions and suggest features on
 [forum](http://forum.kerbalspaceprogram.com/index.php?/topic/150786-12-kspdev-logconsole-utils).
 
-# Settings file values
+# Global mod settings
+
+At this moment none of the global settings below can be adjusted via UI (see
+[issue #9](https://github.com/ihsoft/KSPDev/issues/9). In order to change them a direct editing
+of `settings.cfg` file should be made. In release this file is located in
+`GameData/KSPDev/LogConsole/Plugins/PluginData` folder.
 
 ## UI
 
@@ -109,3 +114,56 @@ LogFilter
 _Note_ that when silencing sources thru the UI values in the lists may have non-ASCII symbols. That's okay
 since many internally generated classes and methods in C# have non-ASCII format. Be careful when editing
 settings file with these values since many editors just ignore such symbols.
+
+# Aggregators
+
+`LogConsole` introduces a concept of "aggregator", a custom class that accepts logs from `LogInterceptor`
+and somehow handles them. Usually, the purpose of this handling is reducing the amount of records but it's
+not obligatory.
+
+There are four standard aggregators implemented in `LogConsole` mod. All but the last one can be seen in UI
+and, hence, are affected by the silences set thru [`LogFilter`](#LogFilter):
+
+* `PlainLogAggregator`. Simple aggregator which spits every single record on UI organizing records by the
+  date in the reverse order. It's almost the same as the stock logger except the sorting order. This mode is
+  useful when exact order and timing of the log events is important. Though, it may get flooded easily by the
+  repeating records (as it happens with the stock logger).
+* `CollapseLogAggregator`. Aggregator that does simple condensing by joining of the repeated records into just
+  one. The aggregated record will report number of repetitions and will have timestamp of the latest occurrence.
+  This mode allows dealing with simple cases of repeated records (e.g. repeated errors during scene loading or
+  `Update` method throws). Though, when repeated records are alternate with other records (possibly repeated
+  too) the condensing has not effect.
+* `SmartLogAggregator`. Aggregator that does condensing _globally_. I.e the repeated records don't need to
+  be sequential to be grouped into one record. Due to each aggregation does update to the timestamp the
+  last changed record will always show up at the top of the list. Some practice may be needed to read such
+  logs. This mode is the best to deal with multiple repeating log records (e.g. when multiple components
+  throw from the `Update` method).
+* `PersistentLog`. This is not actually an aggregator as it outputs every single record. The difference is
+  that it writes logs into the disk files. For better logs readability it can be setup to write three files
+  simultaneously: INFO, WARNING, and ERROR. See more information in [`PersistentLog`](#PersistentLog).
+
+All aggregators have two main config settings that defines their performance:
+
+* `maxLogRecords`. Number of records of each level to remember and present in UI when requested. It's only
+  important for the aggregators that present their content on UI. Higher values will increase history
+  length but also increase memory footprint. Moreover, too long history may make logs less readable.
+* `rawBufferSize`. That's the size of the aggregator cache. When records are not immediately required (e.g.
+  for disk writes or UI presentation) they are not aggregated, they are just stored in a plain memory list
+  which is a very cheap operation (performance wise). Though, once the cache is full the aggregation will
+  trigger regardless. This may result into a spiky load increase and, hence, dropping in FPS. Be wise with
+  this setting: too low and too high values are equally bad.
+
+To setup settings for a particular aggregator add the relevant structure into `settings.cfg`. E.g. for
+`SmartLogAggregator` it would be:
+
+```
+PlainLogAggregator
+{
+	maxLogRecords = 300
+	rawBufferSize = 1000
+}
+```
+
+## PersistentLog
+
+TBD
