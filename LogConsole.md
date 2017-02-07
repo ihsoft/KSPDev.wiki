@@ -1,6 +1,6 @@
 # Background
 
-Standard in-game debugging console (`Alt+F12`) is not very convenient when many third-party mods are installed in the game. There is a lot of flood, and it's hard to understand what mode produced which records. It becomes even harder to work with the console when records are being added at a high rate. This mod presens logs in a better organized form:
+Standard in-game debugging console (`Alt+F12`) is not very convenient when many third-party mods are installed in the game. There is a lot of flood, and it's hard to understand what mode produced which records. It becomes even harder to work with the console when records are being added at a high rate. This mod presents logs in a better organized form:
 
 * Full screen window improves visibility.
 * Advanced system of logs filtering. You can blacklist logs you don't want to see.
