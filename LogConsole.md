@@ -158,7 +158,7 @@ To setup settings for a particular aggregator add the relevant structure into `s
 `SmartLogAggregator` it would be:
 
 ```
-PlainLogAggregator
+SmartLogAggregator
 {
 	maxLogRecords = 300
 	rawBufferSize = 1000
