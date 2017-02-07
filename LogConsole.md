@@ -16,6 +16,10 @@ Standard in-game debugging console (`Alt+F12`) is not very convenient when many 
   _Condensed_ and _Smart_ modes multiple repeated records are collapsed into just one line!
 * Console settings can be adjusted via `settings.cfg` file.
 
+# Mod's UI
+
+See example shcreenshots [here](http://imgur.com/a/rwAyt).
+
 # Global mod settings
 
 At this moment none of the global settings below can be adjusted via UI (see
