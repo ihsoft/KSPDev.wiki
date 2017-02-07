@@ -132,7 +132,7 @@ and, hence, are affected by the silences set thru [`LogFilter`](#logfilter):
 * `CollapseLogAggregator`. Aggregator that does simple condensing by joining of the repeated records into just
   one. The aggregated record will report number of repetitions and will have timestamp of the latest occurrence.
   This mode allows dealing with simple cases of repeated records (e.g. repeated errors during scene loading or
-  `Update` method throws). Though, when repeated records are alternate with other records (possibly repeated
+  `Update` method throws). Though, when repeated records alternate with other records (possibly repeated
   too) the condensing has not effect.
 * `SmartLogAggregator`. Aggregator that does condensing _globally_. I.e the repeated records don't need to
   be sequential to be grouped into one record. Due to each aggregation does update to the timestamp the
