@@ -137,7 +137,7 @@ and, hence, are affected by the silences set thru [`LogFilter`](#logfilter):
   throw from the `Update` method).
 * `PersistentLog`. This is not actually an aggregator as it outputs every single record. The difference is
   that it writes logs into the disk files. For better logs readability it can be setup to write three files
-  simultaneously: INFO, WARNING, and ERROR. See more information in [`PersistentLog`](#PersistentLog).
+  simultaneously: INFO, WARNING, and ERROR. See more information in [`PersistentLog`](#persistentlog).
 
 All aggregators have two main config settings that defines their performance:
 
