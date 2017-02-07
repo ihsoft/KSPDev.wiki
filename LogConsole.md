@@ -214,3 +214,10 @@ the limit is satisfied.
 
 _Important note_. The cleanup procedure only affects files which names start with `logFilePrefix`. The limits
 will _not_ be counted against any other files in the folder.
+
+# Creating custom aggregators
+
+Custom aggregators won't show up in `LogConsole` UI but they can use existing aggregation framework to do
+own logs processing. In order to implement own aggregator just inherit from
+[`BaseLogAggregator`](../../blob/master/Sources/LogConsole/BaseLogAggregator.cs), implement abstract
+methods, and call `StartCapture()` when the time is right. Performance settings handling will come for free.
