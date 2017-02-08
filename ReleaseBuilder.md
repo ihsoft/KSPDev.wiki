@@ -124,8 +124,6 @@ KspReleaseBuilder.py --version
 
 Refer to the version of your JSON:
 * [Version 1.0](https://github.com/ihsoft/KSPDev/wiki/ReleaseBuilder-Schema-1.0)
-[test1](#ReleaseBuilder-Schema-1.0)
-[test2](#ReleaseBuilder Schema 1.0)
 
 ## Using older versions
 
