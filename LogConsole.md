@@ -4,16 +4,16 @@ Standard in-game debugging console (`Alt+F12`) is not very convenient when many 
 
 * Full screen window improves visibility.
 * Advanced system of logs filtering. You can blacklist logs you don't want to see.
-* Stack trace for any log record allows you figuring out the source.
+* Stack trace for any log record allows you figuring out the source module.
 * Each log record has a "source", a short version of full stack trace that says where this record came
   from.
 * Log records has timestamps which help in retrospective analysis of the events.
 * Ability to save the logs into files for even better retrospective analysis.
 * A quick filter can be applied to see logs of the specific types only: INFO, WARNING, ERROR or
   EXCEPTION.
-* Pause mode to freeze the view when logs records are added to fast.
+* Pause mode to freeze the view when logs records are added too fast.
 * Two special modes for handling high frequency logs (e.g. when logging from `Update()` method). In
-  _Condensed_ and _Smart_ modes multiple repeated records are collapsed into just one line!
+  _Condensed_ and _Smart_ modes multiple repeated records are collapsed into just one line.
 * Console settings can be adjusted via `settings.cfg` file.
 
 # Mod's UI
