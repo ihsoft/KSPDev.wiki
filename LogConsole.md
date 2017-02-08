@@ -47,8 +47,8 @@ UI
 
 * `consoleToggleKey`. Specifies a key that toggles console on/off. Any
   [KeyCode](https://docs.unity3d.com/ScriptReference/KeyCode.html) value can be used.
-* `ColorSchema`. Holds color definition for each log level. Color value is a `RGBA` components
-  separated by comma.
+* `ColorSchema`. Holds color definition for each log level. Color value consists of four
+  components: `R`, `G`, `B`, and `A`.
 
 ## LogInterceptor
 
@@ -69,7 +69,6 @@ that requested log write.
 LogInterceptor
 {
 	enableInterception = True
-	maxLogLines = 1000
 	ExactMatchOverride
 	{
 		source = <some string>
