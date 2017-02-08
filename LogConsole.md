@@ -133,9 +133,9 @@ and, hence, are affected by the silences set thru [`LogFilter`](#logfilter):
   This mode allows dealing with simple cases of repeated records (e.g. repeated errors during scene loading or
   `Update` method throws). Though, when repeated records alternate with other records (possibly repeated
   too) the condensing has not effect.
-* `SmartLogAggregator`. Aggregator that does condensing _globally_. I.e the repeated records don't need to
-  be sequential to be grouped into one record. Due to each aggregation does update to the timestamp the
-  last changed record will always show up at the top of the list. Some practice may be needed to read such
+* `SmartLogAggregator`. Aggregator that does condensing _globally_. I.e. the repeated records don't need to
+  be sequential in order to be grouped into one record. Due to each aggregation does update to the timestamp
+  the last changed record will always show up at the top of the list. Some practice may be needed to read such
   logs. This mode is the best to deal with multiple repeating log records (e.g. when multiple components
   throw from the `Update` method).
 * `PersistentLog`. This is not actually an aggregator as it outputs every single record. The difference is
@@ -150,7 +150,7 @@ All aggregators have two main config settings that defines their performance:
 * `rawBufferSize`. That's the size of the aggregator cache. When records are not immediately required (e.g.
   for disk writes or UI presentation) they are not aggregated, they are just stored in a plain memory list
   which is a very cheap operation (performance wise). Though, once the cache is full the aggregation will
-  trigger regardless. This may result into a spiky load increase and, hence, dropping in FPS. Be wise with
+  trigger regardless. This may result in a spiky load increase and, hence, dropping in FPS. Be wise with
   this setting: too low and too high values are equally bad.
 
 To setup settings for a particular aggregator add the relevant structure into `settings.cfg`. E.g. for
