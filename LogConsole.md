@@ -89,9 +89,10 @@ LogInterceptor
 
 ## LogFilter
 
-This filter only affects what console presents in UI. It does _not_ affect log aggregators if any. Filter
-values can be added via console UI but in order to remove added filter settings file needs to be edited
-directly (see issue [#7](https://github.com/ihsoft/KSPDev/issues/7)).
+This filter specifies what records [aggregators](#Aggregators) consider during aggregation. The filter is
+common for all aggregators but it's up to the aggregator implementation whether to consider the filter or
+not. Filter values can be added via console UI but in order to remove them the settings file needs to be
+edited directly (see issue [#7](https://github.com/ihsoft/KSPDev/issues/7)).
 
 ```
 LogFilter
@@ -122,7 +123,7 @@ and somehow handles them. Usually, the purpose of this handling is reducing the 
 not obligatory.
 
 There are four standard aggregators implemented in `LogConsole` mod. All but the last one can be seen in UI
-and, hence, are affected by the silences set thru [`LogFilter`](#logfilter):
+and respect silences set thru [`LogFilter`](#logfilter):
 
 * `PlainLogAggregator`. Simple aggregator which spits every single record on UI organizing records by the
   date in the reverse order. It's almost the same as the stock logger except the sorting order. This mode is
@@ -140,7 +141,8 @@ and, hence, are affected by the silences set thru [`LogFilter`](#logfilter):
   throw from the `Update` method).
 * `PersistentLog`. This is not actually an aggregator as it outputs every single record. The difference is
   that it writes logs into the disk files. For better logs readability it can be setup to write three files
-  simultaneously: INFO, WARNING, and ERROR. See more information in [`PersistentLog`](#persistentlog).
+  simultaneously: INFO, WARNING, and ERROR. See more information in [`PersistentLog`](#persistentlog). This
+  aggregator ignores silences and outputs all incoming records into file(s).
 
 All aggregators have two main config settings that defines their performance:
 
