@@ -89,7 +89,7 @@ LogInterceptor
 
 ## LogFilter
 
-This filter specifies what records [aggregators](#Aggregators) consider during aggregation. The filter is
+This filter specifies what records [aggregators](#aggregators) consider during aggregation. The filter is
 common for all aggregators but it's up to the aggregator implementation whether to consider the filter or
 not. Filter values can be added via console UI but in order to remove them the settings file needs to be
 edited directly (see issue [#7](https://github.com/ihsoft/KSPDev/issues/7)).
@@ -122,8 +122,8 @@ settings file with these values since many editors just ignore such symbols.
 and somehow handles them. Usually, the purpose of this handling is reducing the amount of records but it's
 not obligatory.
 
-There are four standard aggregators implemented in `LogConsole` mod. All but the last one can be seen in UI
-and respect silences set thru [`LogFilter`](#logfilter):
+There are four standard aggregators implemented in `LogConsole` mod. All but the last one can be seen in UI.
+They respect filter set thru [`LogFilter`](#logfilter) and won't consider silenced sources.
 
 * `PlainLogAggregator`. Simple aggregator which spits every single record on UI organizing records by the
   date in the reverse order. It's almost the same as the stock logger except the sorting order. This mode is
