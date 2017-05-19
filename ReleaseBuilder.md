@@ -9,6 +9,8 @@ This script solves the problem! Thru a `.json` file you define the release files
 the script. It will automatically build new binaries, update version file (e.g. `.version`), and
 pack the files into properly named archive.
 
+As an example see [configuration for KIS](https://github.com/ihsoft/KIS/blob/master/Tools/release_setup.json).
+
 # Running script
 
 ## Prerequisites
