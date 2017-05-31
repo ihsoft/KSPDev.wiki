@@ -248,3 +248,12 @@ handled last in the sequence. It's OK for the cleanup pattern to not find anythi
   ]
 }
 ```
+
+#### Dealing with the special files
+
+When the project folders have the files that are not intended to be released (e.g. a `README` file which
+describes the folder), a trick can be used to not have them copied: give them the names starting from
+`.` (dot), e.g. `.README.md`. A usual `*` pattern won't see these files, so they will not be copied.
+
+In order to copy the special files, should you need it to happen, just add an extra pattern `.*`, or provide
+the exact file name (preferred).
