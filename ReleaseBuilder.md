@@ -129,9 +129,9 @@ Refer to the version of your JSON:
 
 ## Using older versions
 
-It's usually better to always have latest version of the script, and update settings to the new schema
-version when needed. Though, you may decide not to upgrade the settings and get old version of the script
-instead.
+It's usually better to always have the latest version of the script, and update the settings to the new
+schema version as needed. However, you may decide not to upgrade the settings and get the old version of
+the script instead.
 
 Get the appropriate script version form [releases](https://github.com/ihsoft/KSPDev/tags). Use the
 following table to fetch the right version:
