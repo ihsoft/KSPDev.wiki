@@ -1,4 +1,4 @@
-Version `1.1` is a backward compatible extension to the [schema `1.0`](../wiki/ReleaseBuilder-Schema-1.0).
+Version `1.1` is a backward compatible extension to the [schema v1.0](../wiki/ReleaseBuilder-Schema-1.0).
 
 # Global settings
 
