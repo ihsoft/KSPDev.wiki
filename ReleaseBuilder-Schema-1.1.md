@@ -6,7 +6,7 @@ Version `1.1` is a backward compatible extension to the [schema v1.0](../wiki/Re
 
 Formatting string with the positional arguments for a release package file name. It's similar to the
 [`RELEASE_NAME_FMT`](../wiki/ReleaseBuilder-Schema-1.0#release_name_fmt) and
-[`RELEASE_NAME_WITH_BUILD_FMT`](../wiki/ReleaseBuilder-Schema-1.0#release_name_fmt) settings, but
+[`RELEASE_NAME_WITH_BUILD_FMT`](../wiki/ReleaseBuilder-Schema-1.0#release_name_with_build_fmt) settings, but
 gives more flexibility. The important difference is that the free format uses the position placeholders
 instead of `format` specifiers.
 
