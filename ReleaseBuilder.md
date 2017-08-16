@@ -135,10 +135,10 @@ It's usually better to always have the latest version of the script, and update 
 schema version as needed. However, you may decide not to upgrade the settings and get the last compatible
 version instead. Use the table below to find the compatible script version.
 
-| Schema version | Script version |                           Latest version |
-|---------------:|---------------:|-----------------------------------------:|
-|            1.0 |            2.0 | [Link](../../releases/tag/builder_2.0.0) |
-|            1.1 |           2.1+ |   [Link](../../releases/tag/builder_2.1) |
+| Schema version | Script version |                        Latest version |
+|---------------:|---------------:|--------------------------------------:|
+|            1.0 |            2.0 | [Link](../releases/tag/builder_2.0.0) |
+|            1.1 |           2.1+ |   [Link](../releases/tag/builder_2.1) |
 
 # Code settings
 
