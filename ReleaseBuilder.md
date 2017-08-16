@@ -126,8 +126,8 @@ KspReleaseBuilder.py --version
 
 Depending on the schema version, different configuration options are available. See the help on a specific
 version below:
-* [Version 1.0](../ReleaseBuilder-Schema-1.0)
-* [Version 1.1](../ReleaseBuilder-Schema-1.1)
+* [Version 1.0](../wiki/ReleaseBuilder-Schema-1.0)
+* [Version 1.1](../wiki/ReleaseBuilder-Schema-1.1)
 
 ## Using older versions
 
