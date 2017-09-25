@@ -73,7 +73,7 @@ Now you can easily transform it to the `KSPDev` concept:
 #region GUI strings
 static readonly Message MagicConstantTxt<int> = new Message<int>(
     "#tag002",
-    defaultTemplate: "The value is {0}",
+    defaultTemplate: "The value is <<1>>",
     description: "The message to present a magic constant.");
 #endregion
 
@@ -82,14 +82,14 @@ public void OnGUI() {
 }
 ```
 
-The change is minor, but there is also a great benefit: now the argument is typed and checked during the compilation time! 
+The change is minor, but there is also a great benefit: now the argument is typed and checked during the compilation time! Note, that the C# `{0}` argument notion has changed to a [Lingoona](http://lingoona.com/cgi-bin/grammar#l=en&oh=1) placeholder `<<1>>`.
 
 But that's not it. You can use special formatters for the arguments for the common value types. Let's say, the "magic constant" is actually a distance in meters. You could make your own logic to present it in a nice way, but you also can use the existing type formatter: [`DistanceType`](http://ihsoft.github.io/KSPDev/Utils/html/T_KSPDev_GUIUtils_DistanceType.htm).
 ```c#
 #region GUI strings
 static readonly Message MagicConstantTxt<DistanceType> = new Message<DistanceType>(
     "#tag002",
-    defaultTemplate: "The value is {0}",
+    defaultTemplate: "The value is <<1>>",
     description: "The message to present a magic constant.");
 #endregion
 
@@ -107,7 +107,7 @@ When dealing with a tricky argument formatter (e.g. your own), it makes sense to
 #region GUI strings
 static readonly Message MagicConstantTxt<DistanceType> = new Message<DistanceType>(
     "#tag002",
-    defaultTemplate: "The value is {0}",
+    defaultTemplate: "The value is <<1>>",
     description: "The message to present a magic constant.",
     example: "The value is 1.235 km");
 #endregion
@@ -116,3 +116,5 @@ public void OnGUI() {
   GUILayout.Label(MagicConstantTxt.Format(1234.567));
 }
 ```
+
+`KSPDev` provides generics to create a parameterized message with up to 5 arguments. However, you may make your own classes that accept more arguments, use [the Utils code](http://ihsoft.github.io/KSPDev/Utils/html/T_KSPDev_GUIUtils_Message_5.htm) as an example.
