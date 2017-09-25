@@ -98,7 +98,7 @@ public void OnGUI() {
 }
 ```
 
-Now the argument in the string will be formatted as a distance in meters or kilometers (depending on the value). And the units name will be localized! E.g. for a value `1234.567` the output will be `The value is 1.235 km`.
+Now the argument in the string will be formatted as a distance in meters or kilometers (depending on the value). And the units name will be localized! E.g. for a value `1234.567` the output in `en-us` layout will be `The value is 1.235 km`. In a different layout it will have different units name and the decimal/thousands separation symbol.
 
 See more information about the argument formatters in [the documentation](http://ihsoft.github.io/KSPDev/Utils/html/T_KSPDev_GUIUtils_Message_1.htm). You can also write your own formatters, it's really simple. Take a look at the [`CompactNumberType`](https://github.com/ihsoft/KSPDev/blob/master/Sources/Utils/GUIUtils/TypeFormatters/CompactNumberType.cs).
 
