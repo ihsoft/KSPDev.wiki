@@ -1,6 +1,6 @@
-KSPDev Utils offers a variety of tools to simplify the localization support in your mods. Moreover, if your mod is 100% compliant with the Utils approach, you can use the full potential of the [localization tool](https://github.com/ihsoft/KSPDev_LocalizationTool) to prepare the first localization friendly release.
+`KSPDev Utils` offers a variety of tools to simplify the localization support in your mods. Moreover, if your mod is 100% compliant with the Utils approach, you can use the full potential of the [localization tool](https://github.com/ihsoft/KSPDev_LocalizationTool) to prepare the first localization friendly release.
 
-The detailed documentation of the localization classes can be found on the [Utils documentation site](http://ihsoft.github.io/KSPDev/Utils/html/T_KSPDev_GUIUtils_LocalizableMessage.htm). In this article we will only cover the key changes that are needed to make the mod fully compatible with the KSPDev approach.
+The detailed documentation of the localization classes can be found on the [Utils documentation site](http://ihsoft.github.io/KSPDev/Utils/html/T_KSPDev_GUIUtils_LocalizableMessage.htm). In this article we will only cover the key changes that are needed to make the mod fully compatible with the `KSPDev` approach.
 
 # Simple GUI strings
 
@@ -37,7 +37,7 @@ public void OnGUI() {
 
 Once you did it, the string will start reading it's localizable value from a corresponded localization file. And if there is no such a file, or the tag is not defined there, then the default text will be used. What is even more cool, is that the localization tool will be able to find this declaration and extract it when preparing a localization file!
 
-And did you notice there is a comment to the constant, which explains when and how the string is used in the code? It would be great to provide this context to the community translators, who will be translating your mod to the languages you have no idea about. KSPDev can do it for you, and the localization tool will pick it up just fine:
+And did you notice there is a comment to the constant, which explains when and how the string is used in the code? It would be great to provide this context to the community translators, who will be translating your mod to the languages you have no idea about. `KSPDev` can do it for you, and the localization tool will pick it up just fine:
 ```c#
 #region GUI strings
 static readonly Message HelloWorldTxt = new Message(
