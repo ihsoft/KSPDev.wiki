@@ -126,3 +126,68 @@ public void OnGUI() {
 ```
 
 `KSPDev` provides generics to create a parameterized message with up to 5 arguments. However, you may make your own classes that accept more arguments, use [the Utils code](http://ihsoft.github.io/KSPDev/Utils/html/T_KSPDev_GUIUtils_Message_5.htm) as an example.
+
+# Module actions, events, and field
+
+A part module may have a set of special method (events or actions) and fields. Those are revealed in the GUI and, hence, need translation as well. `KSPDev` can help here as well. However, some xtar work will be needed from the coding side. Let's say you mod has the following module:
+```c#
+public class MyModule: PartModule {
+  [KSPField(guiName = "Status")]
+  public string status;
+
+  [KSPEvent(guiName = "My Event", guiActive = true)]
+  public void MyEvent() {
+    Debug.Log("MyEvent!");
+  }
+
+  [KSPAction(guiName = "My Action")]
+  public void MyAction(KSPActionParam param) {
+    Debug.Log("MyAction!");
+  }
+}
+```
+
+Normally you just put the tags instead of the `guiName` strings, and it makes the localization to work. However, using the bare tags doesn't help in the code readability. And, of course, the localization tool won't be able to pick up any extra information except the tag itself. here is how the code could be refactored to be compatible:
+```c#
+public class MyModule2: PartModule {
+  [KSPField]
+  [LocalizableItem(
+      tag = "#loc000",
+      defaultTemplate = "Status",
+      description = "The filed in the part's context menu to represent the current status")]
+  public string status;
+
+  [KSPEvent(guiActive = true)]
+  [LocalizableItem(
+      tag = "#loc001",
+      defaultTemplate = "My Event",
+      description = "The event on the part to trigger 'MyEvent' log record")]
+  public void MyEvent() {
+    Debug.Log("MyEvent!");
+  }
+
+  [KSPAction]
+  [LocalizableItem(
+      tag = "#loc001",
+      defaultTemplate = "My Action",
+      description = "The action to trigger 'MyAction' log record")]
+  public void MyAction(KSPActionParam param) {
+    Debug.Log("MyAction!");
+  }
+
+  public override void OnAwake() {
+    LocalizationLoader.LoadItemsInModule(this);
+  }
+}
+```
+
+Now, all the information about the localization is in the file, so it can be extracted and edited as needed. Note, that a call to `LocalizationLoader.LoadItemsInModule` is added. It's needed to have all the events, actions and fields updated according to their localization setup. Do not hesitate to call this method: it's performance optimized and needs to be called only once per a scene.
+
+Sometimes, the item (e.g. an event) is controlled dynamically from the code, and there is no such a thing as "localization" for this item since it can have different name depending on the module state. If this is the case it makes sense to let the localization tool know that the item doesn't need localization:
+```c#
+[KSPEvent(guiActive = true)]
+[LocalizableItem(null)]
+public void MyEvent() {
+  Debug.Log("MyEvent!");
+}
+```
