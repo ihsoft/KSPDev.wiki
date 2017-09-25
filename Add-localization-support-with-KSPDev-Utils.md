@@ -52,3 +52,67 @@ public void OnGUI() {
 ```
 
 The text you've provided in the `description` argument will be presented in the localization file as a comment. It will help the translator to give the proper translation.
+
+
+# Parametrized GUI strings
+
+It's simple while the strings are simple, but what if they are constructed on the fly with a bunch of parameters? As we figured out above, it's always good to use the constants. So your good styled code looks like this:
+```c#
+#region GUI strings
+// The message to present a magic constant.
+const string MagicConstantTxt = "The value is {0}";
+#endregion
+
+public void OnGUI() {
+  GUILayout.Label(string.Format(MagicConstantTxt, 1234));
+}
+```
+
+Now you can easily transform it to the `KSPDev` concept:
+```c#
+#region GUI strings
+static readonly Message MagicConstantTxt<int> = new Message<int>(
+    "#tag002",
+    defaultTemplate: "The value is {0}",
+    description: "The message to present a magic constant.");
+#endregion
+
+public void OnGUI() {
+  GUILayout.Label(MagicConstantTxt.Format(1234));
+}
+```
+
+The change is minor, but there is also a great benefit: now the argument is typed and checked during the compilation time! 
+
+But that's not it. You can use special formatters for the arguments for the common value types. Let's say, the "magic constant" is actually a distance in meters. You could make your own logic to present it in a nice way, but you also can use the existing type formatter: [`DistanceType`](http://ihsoft.github.io/KSPDev/Utils/html/T_KSPDev_GUIUtils_DistanceType.htm).
+```c#
+#region GUI strings
+static readonly Message MagicConstantTxt<DistanceType> = new Message<DistanceType>(
+    "#tag002",
+    defaultTemplate: "The value is {0}",
+    description: "The message to present a magic constant.");
+#endregion
+
+public void OnGUI() {
+  GUILayout.Label(MagicConstantTxt.Format(1234));
+}
+```
+
+Now the argument in the string will be formatted as a distance in meters or kilometers (depending on the value). And the units name will be localized! E.g. for a value `1234.567` the output will be `The value is 1.235 km`.
+
+See more information about the argument formatters in [the documentation](http://ihsoft.github.io/KSPDev/Utils/html/T_KSPDev_GUIUtils_Message_1.htm). You can also write your own formatters, it's really simple. Take a look at the [`CompactNumberType`](https://github.com/ihsoft/KSPDev/blob/master/Sources/Utils/GUIUtils/TypeFormatters/CompactNumberType.cs).
+
+When dealing with a tricky argument formatter (e.g. your own), it makes sense to give the translators a context of how the final string will look like. You can do it by providing an extra argument to the `Message` class:
+```c#
+#region GUI strings
+static readonly Message MagicConstantTxt<DistanceType> = new Message<DistanceType>(
+    "#tag002",
+    defaultTemplate: "The value is {0}",
+    description: "The message to present a magic constant.",
+    example: "The value is 1.235 km");
+#endregion
+
+public void OnGUI() {
+  GUILayout.Label(MagicConstantTxt.Format(1234.567));
+}
+```
