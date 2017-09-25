@@ -183,7 +183,7 @@ public class MyModule2: PartModule {
 
 Now, all the information about the localization is in the file, so it can be extracted and edited as needed. Note, that a call to `LocalizationLoader.LoadItemsInModule` is added. It's needed to have all the events, actions and fields updated according to their localization setup. Do not hesitate to call this method: it's performance optimized and needs to be called only once per a scene.
 
-Sometimes, the item (e.g. an event) is controlled dynamically from the code, and there is no such a thing as "localization" for this item since it can have different name depending on the module state. If this is the case it makes sense to let the localization tool know that the item doesn't need localization:
+Sometimes, the item (e.g. an event) is controlled dynamically from the code, and there is no such a thing as "localization" for this item since it can have different name depending on the module state. If this is the case, it makes sense to let the localization tool to know that the item doesn't need localization and it should be just skipped:
 ```c#
 [KSPEvent(guiActive = true)]
 [LocalizableItem(null)]
