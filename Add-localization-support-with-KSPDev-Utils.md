@@ -149,7 +149,7 @@ public class MyModule: PartModule {
 
 Normally you just put the tags instead of the `guiName` strings, and it makes the localization to work. However, using the bare tags doesn't help in the code readability. And, of course, the localization tool won't be able to pick up any extra information except the tag itself. here is how the code could be refactored to be compatible:
 ```c#
-public class MyModule2: PartModule {
+public class MyModule: PartModule {
   [KSPField]
   [LocalizableItem(
       tag = "#loc000",
