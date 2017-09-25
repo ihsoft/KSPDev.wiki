@@ -2,6 +2,14 @@
 
 The detailed documentation of the localization classes can be found on the [Utils documentation site](http://ihsoft.github.io/KSPDev/Utils/html/T_KSPDev_GUIUtils_LocalizableMessage.htm). In this article we will only cover the key changes that are needed to make the mod fully compatible with the `KSPDev` approach.
 
+Examples of the mods that are fully compatible with the `KSPDev` localization approach:
+* [Kerbal Inventory System](https://github.com/ihsoft/KIS)
+* [Easy Vessel Switch](https://github.com/ihsoft/EasyVesselSwitch)
+* [SurfaceLights](https://github.com/ihsoft/SurfaceLights)
+* [KSDev Localization Tool](https://github.com/ihsoft/KSPDev_LocalizationTool)
+
+You may use these projects a reference to the best practices.
+
 # Simple GUI strings
 
 A good programming technique assumes that you never use "magic constants" in the code. That is, you don't put numbers or string literals in the functional code. Instead, you create a constant at the top of the module, with all the comments necessary, and then use it in the functional code. E.g. consider this _bad style_ code:
