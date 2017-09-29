@@ -8,7 +8,7 @@ Examples of the mods that are fully compatible with the `KSPDev` localization ap
 * [SurfaceLights](https://github.com/ihsoft/SurfaceLights)
 * [KSDev Localization Tool](https://github.com/ihsoft/KSPDev_LocalizationTool)
 
-You may use these projects a reference to the best practices.
+You may use these projects as a reference to the best practices.
 
 # Simple GUI strings
 
