@@ -191,3 +191,28 @@ public void MyEvent() {
   Debug.Log("MyEvent!");
 }
 ```
+
+# Cached strings
+
+In case of your mod caches some strings by storing the localized versions in the internal fields, there can be issues for the translators who will try to refresh the strings from a new localization file. If you do nothing, their best hope will be the game restart, which is very expensive time wise. Your mod can be a bit more welcome to the community translators by reacting to the language change event, and rebuilding the cached strings in it:
+
+```c#
+public class MyModule : PartModule {
+  public override void OnAwake() {
+    base.OnAwake();
+    GameEvents.onLanguageSwitched.Add(ReloadCachedStrings);
+  }
+
+  void OnDestroy() {
+    GameEvents.onLanguageSwitched.Remove(ReloadCachedStrings);
+  }
+
+  void ReloadCachedStrings() {
+    // Do the stuff.
+  }
+}
+```
+
+Every time the localization strings are refreshed, the language change event is fired.
+
+
