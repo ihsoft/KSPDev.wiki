@@ -215,4 +215,14 @@ public class MyModule : PartModule {
 
 Every time the localization strings are refreshed, the language change event is fired.
 
+# Dynamic part menus
 
+If you mod dynamically sets the part's menu names, then a simple string refresh won't help: your code won't get triggered, so the strings in the menu won't get updated. There is a solution, though. Just implement a special KSPDev interafce in you part module: [`IHasContextMenu`](http://ihsoft.github.io/KSPDev/Utils/html/T_KSPDev_GUIUtils_IHasContextMenu.htm). When it's time to refresh the menu, the appropriate method will be called. It will also make the code more clear.
+
+```c#
+public class MyModule : PartModule, IHasContextMenu {
+  public void UpdateContextMenu() {
+    // Update the menu here.
+  }
+}
+```
