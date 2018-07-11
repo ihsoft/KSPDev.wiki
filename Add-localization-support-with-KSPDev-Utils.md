@@ -149,7 +149,7 @@ public class MyModule: PartModule {
 
 Normally you just put the tags instead of the `guiName` strings, and it makes the localization to work. However, using the bare tags doesn't help in the code readability. And, of course, the localization tool won't be able to pick up any extra information except the tag itself. Here is how the code could be refactored to be compatible:
 ```c#
-public class MyModule: PartModule {
+public class MyModule: PartModule, IsLocalizableModule {
   [KSPField]
   [LocalizableItem(
       tag = "#loc000",
@@ -176,12 +176,21 @@ public class MyModule: PartModule {
   }
 
   public override void OnAwake() {
+    LocalizeModule();
+  }
+
+  #region IsLocalizableModule implementation
+  /// <inheritdoc/>
+  public virtual void LocalizeModule() {
     LocalizationLoader.LoadItemsInModule(this);
   }
+  #endregion
 }
 ```
 
-Now, all the information about the localization is in the file, so it can be extracted and edited as needed. Note, that a call to `LocalizationLoader.LoadItemsInModule` is added. It's needed to have all the events, actions and fields updated according to their localization setup. Do not hesitate to call this method: it's performance optimized and needs to be called only once per a scene.
+Now, all the information about the localization is in the file, so it can be extracted and edited as needed. Note, that a call to `LocalizationLoader.LoadItemsInModule` is added. It's needed to have all the events, actions and fields updated according to their localization setup. Do not hesitate to call this method: it's performance optimized and needs to be called only once per a module instance.
+
+The implementation of `IsLocalizableModule` is optional, but if you do implement it, then the localization tool will be able to dynamically reload the strings without the game restart. The `LocalizeModule` method is also the perfect place to do caching of the strings that need localization.
 
 Sometimes, the item (e.g. an event) is controlled dynamically from the code, and there is no such a thing as "localization" for this item since it can have different name depending on the module state. If this is the case, it makes sense to let the localization tool to know that the item doesn't need localization and it should be just skipped:
 ```c#
@@ -197,8 +206,8 @@ public void MyEvent() {
 In case of your mod caches some strings by storing the localized versions in the internal fields, there can be issues for the translators who will try to refresh the strings from a new localization file. If you do nothing, their best hope will be the game restart, which is very expensive time wise. Your mod can be a bit more welcome to the community translators by reacting to the language change event, and rebuilding the cached strings in it:
 
 ```c#
-public class MyModule : PartModule {
-  public override void OnAwake() {
+public class MyModule : MonoBehaviour {
+  void Awake() {
     base.OnAwake();
     GameEvents.onLanguageSwitched.Add(ReloadCachedStrings);
   }
@@ -213,11 +222,11 @@ public class MyModule : PartModule {
 }
 ```
 
-Every time the localization strings are refreshed, the language change event is fired.
+Every time the localization strings are refreshed, the language change event is fired. Note, that for the modules it's enough to implement the [`IsLocalizableModule`](http://ihsoft.github.io/KSPDev/Utils/html/T_KSPDev_GUIUtils_IsLocalizableModule.htm) interface.
 
 # Dynamic part menus
 
-If you mod dynamically sets the part's menu names, then a simple string refresh won't help: your code won't get triggered, so the strings in the menu won't get updated. There is a solution, though. Just implement a special KSPDev interafce in you part module: [`IHasContextMenu`](http://ihsoft.github.io/KSPDev/Utils/html/T_KSPDev_GUIUtils_IHasContextMenu.htm). When it's time to refresh the menu, the appropriate method will be called. It will also make the code more clear.
+If you mod dynamically sets the part's menu names, then a simple string refresh won't help: your code won't get triggered, so the strings in the menu won't get updated. There is a solution, though. Just implement a special KSPDev interface in you part module: [`IHasContextMenu`](http://ihsoft.github.io/KSPDev/Utils/html/T_KSPDev_GUIUtils_IHasContextMenu.htm). When it's time to refresh the menu, the appropriate method will be called. It will also make the code more clear.
 
 ```c#
 public class MyModule : PartModule, IHasContextMenu {
