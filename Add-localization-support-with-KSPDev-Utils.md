@@ -129,7 +129,7 @@ public void OnGUI() {
 
 # Module actions, events, and field
 
-A part module may have a set of special method (events or actions) and fields. Those are revealed in the GUI and, hence, need translation as well. `KSPDev` can help here as well. However, some xtar work will be needed from the coding side. Let's say you mod has the following module:
+A part module may have a set of special methods (events or actions) and fields. Those are revealed in the GUI and, hence, need translation as well. `KSPDev` can help here as well. However, some extra work will be needed from the coding side. Let's say your mod has the following module:
 ```c#
 public class MyModule: PartModule {
   [KSPField(guiName = "Status")]
